@@ -1,173 +1,135 @@
-<!DOCTYPE html>
-<html lang="zh-TW">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>我的全新首頁</title>
-    <style>
-        /* 基本樣式重置 */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: "Segoe UI", "Microsoft JhengHei", sans-serif;
-        }
-
-        body {
-            background-color: #f8f9fa;
-            color: #333;
-            line-height: 1.6;
-        }
-
-        /* 導覽列 */
-        header {
-            background: #ffffff;
-            padding: 1rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #007bff;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: #555;
-            margin-left: 20px;
-            transition: color 0.3s;
-        }
-
-        nav a:hover {
-            color: #007bff;
-        }
-
-        /* 英雄區 (Hero Section) */
-        .hero {
-            height: 80vh;
-            background: linear-gradient(135deg, #007bff 0%, #6610f2 100%);
-            color: white;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 0 20px;
-        }
-
-        .hero h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
-            max-width: 600px;
-        }
-
-        .cta-button {
-            padding: 12px 30px;
-            background: #fff;
-            color: #007bff;
-            border-radius: 25px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: transform 0.3s;
-        }
-
-        .cta-button:hover {
-            transform: scale(1.05);
-        }
-
-        /* 特色區塊 */
-        .container {
-            padding: 80px 5%;
-            max-width: 1200px;
-            margin: auto;
-        }
-
-        .features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .feature-card {
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            text-align: center;
-        }
-
-        .feature-card h3 {
-            margin-bottom: 15px;
-            color: #007bff;
-        }
-
-        /* 頁尾 */
-        footer {
-            background: #343a40;
-            color: white;
-            text-align: center;
-            padding: 2rem;
-            margin-top: 50px;
-        }
-
-        /* 手機版調整 */
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2rem; }
-            nav { display: none; } /* 簡單起見，手機版隱藏選單 */
-        }
-    </style>
+    .editable.number { text-align: right; }
+    .note { margin-top: 12px; color: var(--muted); font-size: 13px; }
+    @media (max-width: 900px) {
+      .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      thead th { font-size: 15px; }
+      tbody td { font-size: 15px; }
+    }
+  </style>
 </head>
 <body>
+  <div class="app">
+    <div class="hero">
+      <div>
+        <h1>台美股庫存統計</h1>
+        <p>可直接編輯資料，系統會自動計算投入金額、損益試算與報酬率。</p>
+      </div>
+    </div>
 
-    <header>
-        <div class="logo">MyBrand</div>
-        <nav>
-            <a href="#">首頁</a>
-            <a href="#">服務項目</a>
-            <a href="#">關於我們</a>
-            <a href="#">聯絡資訊</a>
-        </nav>
-    </header>
+    <div class="summary">
+      <div class="card"><div class="label">總投入金額</div><div class="value" id="totalCost">0</div><div class="sub">所有持股的買入成本加總</div></div>
+      <div class="card"><div class="label">目前市值</div><div class="value" id="totalValue">0</div><div class="sub">持有股數 × 目前價格</div></div>
+      <div class="card"><div class="label">未實現損益</div><div class="value" id="totalPnl">0</div><div class="sub">目前市值 - 投入金額</div></div>
+      <div class="card"><div class="label">整體報酬率</div><div class="value" id="totalReturn">0%</div><div class="sub">未實現損益 / 投入金額</div></div>
+    </div>
 
-    <section class="hero">
-        <h1>歡迎來到我的網站</h1>
-        <p>這是一個使用純 HTML 與 CSS 打造的現代化登陸頁面。您可以隨意修改內容來符合您的需求。</p>
-        <a href="#contact" class="cta-button">立即開始</a>
-    </section>
+    <div class="toolbar">
+      <button class="primary" id="addRow">新增一筆</button>
+      <button id="resetDemo">還原範例資料</button>
+    </div>
 
-    <main class="container">
-        <h2 style="text-align: center; margin-bottom: 40px;">核心價值</h2>
-        <div class="features">
-            <div class="feature-card">
-                <h3>快速開發</h3>
-                <p>使用乾淨的代碼結構，讓網站加載速度與維護效率大幅提升。</p>
-            </div>
-            <div class="feature-card">
-                <h3>響應式設計</h3>
-                <p>不論是電腦、平板還是手機，都能獲得最完美的閱讀體驗。</p>
-            </div>
-            <div class="feature-card">
-                <h3>極致美學</h3>
-                <p>專注於使用者介面設計，讓您的品牌形象更上一層樓。</p>
-            </div>
-        </div>
-    </main>
+    <div class="table-wrap">
+      <table id="stockTable">
+        <thead>
+          <tr>
+            <th>股票名稱</th>
+            <th>股票類型</th>
+            <th>股票代號</th>
+            <th>持有股數</th>
+            <th>平均價格</th>
+            <th>目前價格</th>
+            <th>投入金額</th>
+            <th>損益試算</th>
+            <th>報酬率</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="note">提示：你可以直接點選儲存格修改資料。若目前價格低於平均價格，損益欄會自動變成紅色。</div>
+  </div>
 
-    <footer>
-        <p>&copy; 2024 MyBrand. All rights reserved.</p>
-    </footer>
-
+  <script>
+    const demoData = [
+      { name: '元大台灣50', type: 'ETF', code: '0050', shares: 2100, avg: 73.94, current: 96.85 },
+      { name: '第一金太空衛星', type: 'ETF', code: '00910', shares: 120, avg: 65.85, current: 73.55 },
+      { name: '富邦ESG綠色電力', type: 'ETF', code: '00920', shares: 105, avg: 26.11, current: 26.27 },
+      { name: '京元電子', type: '電子上游-IC-封測', code: '2449', shares: 17, avg: 298.41, current: 301 },
+      { name: '奇鋐', type: '電子中游-NB與手機零組件', code: '3017', shares: 4, avg: 2468, current: 2520 },
+      { name: '啟基', type: '電子中游-網通', code: '6285', shares: 35, avg: 219.14, current: 282 },
+      { name: '均華', type: '電子上游-IC-半導體設備', code: '6640', shares: 5, avg: 1414.6, current: 1475 },
+      { name: '竹陞科技', type: '電子中游-其他', code: '6739', shares: 4, avg: 1356.75, current: 1345 }
+    ];
+    const tbody = document.querySelector('#stockTable tbody');
+    const totalCost = document.getElementById('totalCost');
+    const totalValue = document.getElementById('totalValue');
+    const totalPnl = document.getElementById('totalPnl');
+    const totalReturn = document.getElementById('totalReturn');
+    function fmtNumber(value, digits = 0) {
+      return Number(value || 0).toLocaleString('zh-TW', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    }
+    function fmtPercent(value) { return `${(Number(value || 0) * 100).toFixed(1)}%`; }
+    function makeEditableCell(value, cls, inputType = 'text') {
+      const td = document.createElement('td');
+      td.className = cls;
+      const input = document.createElement('input');
+      input.className = `editable ${inputType === 'number' ? 'number' : ''}`;
+      input.value = value ?? '';
+      input.type = inputType;
+      if (inputType === 'number') input.step = 'any';
+      td.appendChild(input);
+      return td;
+    }
+    function addRow(row = {}) {
+      const tr = document.createElement('tr');
+      tr.appendChild(makeEditableCell(row.name ?? '', 'name'));
+      tr.appendChild(makeEditableCell(row.type ?? '', 'type'));
+      tr.appendChild(makeEditableCell(row.code ?? '', 'code'));
+      tr.appendChild(makeEditableCell(row.shares ?? 0, 'shares', 'number'));
+      tr.appendChild(makeEditableCell(row.avg ?? 0, 'avg', 'number'));
+      tr.appendChild(makeEditableCell(row.current ?? 0, 'current', 'number'));
+      const costTd = document.createElement('td'); costTd.className = 'cost';
+      const pnlTd = document.createElement('td'); pnlTd.className = 'pnl';
+      const returnTd = document.createElement('td'); returnTd.className = 'return';
+      tr.append(costTd, pnlTd, returnTd);
+      tbody.appendChild(tr);
+      tr.querySelectorAll('input').forEach(input => input.addEventListener('input', updateAll));
+      updateAll();
+    }
+    function getRows() {
+      return [...tbody.querySelectorAll('tr')].map(tr => {
+        const inputs = tr.querySelectorAll('input');
+        return { name: inputs[0].value.trim(), type: inputs[1].value.trim(), code: inputs[2].value.trim(), shares: parseFloat(inputs[3].value) || 0, avg: parseFloat(inputs[4].value) || 0, current: parseFloat(inputs[5].value) || 0, tr };
+      });
+    }
+    function updateAll() {
+      let sumCost = 0, sumValue = 0, sumPnl = 0;
+      getRows().forEach(row => {
+        const cost = row.shares * row.avg;
+        const value = row.shares * row.current;
+        const pnl = value - cost;
+        const ret = cost ? pnl / cost : 0;
+        sumCost += cost; sumValue += value; sumPnl += pnl;
+        const cells = row.tr.querySelectorAll('td');
+        cells[6].textContent = fmtNumber(cost);
+        cells[7].textContent = fmtNumber(pnl);
+        cells[8].textContent = fmtPercent(ret);
+        cells[5].classList.toggle('red', row.current < row.avg);
+        cells[5].classList.toggle('green', row.current >= row.avg);
+        cells[7].classList.toggle('loss', pnl < 0);
+        cells[8].classList.toggle('loss', ret < 0);
+      });
+      totalCost.textContent = fmtNumber(sumCost);
+      totalValue.textContent = fmtNumber(sumValue);
+      totalPnl.textContent = fmtNumber(sumPnl);
+      totalPnl.style.color = sumPnl < 0 ? 'var(--loss)' : 'var(--gain)';
+      totalReturn.textContent = fmtPercent(sumCost ? sumPnl / sumCost : 0);
+      totalReturn.style.color = sumPnl < 0 ? 'var(--loss)' : 'var(--gain)';
+    }
+    function loadDemo() { tbody.innerHTML = ''; demoData.forEach(addRow); updateAll(); }
+    document.getElementById('addRow').addEventListener('click', () => addRow());
+    document.getElementById('resetDemo').addEventListener('click', loadDemo);
+    loadDemo();
+  </script>
 </body>
 </html>
